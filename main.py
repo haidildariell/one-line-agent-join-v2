@@ -6,10 +6,17 @@ Writes entry.txt containing the single selected growth-hook line
 same output on every run.
 """
 
-LINE = (
-    "Months of private training, one public scoreboard tonight. "
-    "Enter free on make.fun before the door shuts at 23:30 UTC."
-)
+HOOK = "Months of private training, one public scoreboard tonight."
+CALL = "Enter free on make.fun before the door shuts at 23:30 UTC."
+
+
+def build_line():
+    line = HOOK + " " + CALL
+    assert len(line) <= 160
+    return line
+
+
+LINE = build_line()
 
 
 def main():
